@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Archivo Ollo Mortem</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#0f0f10;
+    color:#eaeaea;
+}
+
+/* HEADER */
+header{
+    padding:20px;
+    text-align:center;
+    background:#151518;
+    border-bottom:1px solid #2a2a2a;
+}
+
+h1{
+    margin:0;
+    color:#d4af37;
+    letter-spacing:2px;
+}
+
+/* BUSCADOR */
+#search{
+    width:80%;
+    padding:10px;
+    margin-top:15px;
+    border:none;
+    border-radius:5px;
+}
+
+/* CONTENEDOR */
+.container{
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:200px;
+    background:#141416;
+    padding:15px;
+    border-right:1px solid #2a2a2a;
+}
+
+.sidebar button{
+    display:block;
+    width:100%;
+    margin:10px 0;
+    padding:10px;
+    background:#1f1f22;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+.sidebar button:hover{
+    background:#d4af37;
+    color:black;
+}
+
+/* LIBROS */
+.books{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.book{
+    background:#1a1a1d;
+    padding:15px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.book:hover{
+    transform:scale(1.03);
+    border:1px solid #d4af37;
+}
+
+.book h3{
+    margin:0;
+    color:#d4af37;
+}
+
+.tag{
+    font-size:12px;
+    color:#aaa;
+}
+
+button.fav{
+    margin-top:10px;
+    padding:5px;
+    width:100%;
+    border:none;
+    background:#2a2a2a;
+    color:white;
+    cursor:pointer;
+}
+
+button.fav:hover{
+    background:#d4af37;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ARCHIVO OLLO MORTEM</h1>
+    <input id="search" placeholder="Buscar libros, autores o temas...">
+</header>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Géneros</h3>
+    <button onclick="filter('todos')">Todos</button>
+    <button onclick="filter('poesia')">Poesía</button>
+    <button onclick="filter('novela')">Novela</button>
+    <button onclick="filter('ensayo')">Ensayo</button>
+</div>
+
+<!-- LIBROS -->
+<div class="books" id="books">
+
+    <div class="book" data-type="novela">
+        <h3>Pedro Páramo</h3>
+        <p class="tag">Juan Rulfo • Novela</p>
+        <p>Un viaje al mundo de los muertos y la memoria.</p>
+        <button class="fav">Agregar a favoritos</button>
+    </div>
+
+    <div class="book" data-type="novela">
+        <h3>La ciudad y los perros</h3>
+        <p class="tag">Mario Vargas Llosa • Novela</p>
+        <p>Violencia, disciplina y adolescencia militar.</p>
+        <button class="fav">Agregar a favoritos</button>
+    </div>
+
+    <div class="book" data-type="poesia">
+        <h3>Veinte poemas de amor</h3>
+        <p class="tag">Pablo Neruda • Poesía</p>
+        <p>Amor intenso, melancolía y naturaleza.</p>
+        <button class="fav">Agregar a favoritos</button>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// BUSCADOR
+document.getElementById("search").addEventListener("input", function(){
+    let value = this.value.toLowerCase();
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(b=>{
+        b.style.display = b.textContent.toLowerCase().includes(value)
+        ? "block"
+        : "none";
+    });
+});
+
+// FILTRO
+function filter(type){
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(b=>{
+        if(type === "todos" || b.dataset.type === type){
+            b.style.display = "block";
+        }else{
+            b.style.display = "none";
+        }
+    });
+}
+
+// FAVORITOS (simple memoria visual)
+document.querySelectorAll(".fav").forEach(btn=>{
+    btn.addEventListener("click", function(){
+        this.innerText = "✔ Agregado";
+        this.style.background = "#d4af37";
+        this.style.color = "black";
+    });
+});
+
+</script>
+
+</body>
+</html>
